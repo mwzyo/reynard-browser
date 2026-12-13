@@ -30,6 +30,15 @@ final class BrowserPreferences {
     }
     
     func registerDefaults() {
+        // Muse edition: one-time migration so existing installs also open muse.ai by default.
+        let museDefaultsAppliedKey = key("MuseSettings", "museDefaultsApplied")
+        if !UserDefaults.standard.bool(forKey: museDefaultsAppliedKey) {
+            UserDefaults.standard.set(NewTabDisplayOption.customURL.rawValue, forKey: key("NewTabSettings", "newTabDisplayOption"))
+            UserDefaults.standard.set("https://muse.ai", forKey: key("NewTabSettings", "customNewTabURL"))
+            UserDefaults.standard.set(HomepageOpeningScreen.lastTab.rawValue, forKey: key("HomepageSettings", "openingScreen"))
+            UserDefaults.standard.set(true, forKey: museDefaultsAppliedKey)
+        }
+
         let donationRecommendationShowTimeKey = key("HomepageSettings", "donationRecommendationShowTime")
         if UserDefaults.standard.object(forKey: donationRecommendationShowTimeKey) == nil {
             let delay = TimeInterval.random(in: (3 * 86_400)...(5 * 86_400))
@@ -77,11 +86,11 @@ final class BrowserPreferences {
             key("BrowsingSettings", "readerViewFontType"): ReaderViewFontType.serif.rawValue,
             
             // New Tab
-            key("NewTabSettings", "newTabDisplayOption"): NewTabDisplayOption.homepage.rawValue,
-            key("NewTabSettings", "customNewTabURL"): "",
+            key("NewTabSettings", "newTabDisplayOption"): NewTabDisplayOption.customURL.rawValue,
+            key("NewTabSettings", "customNewTabURL"): "https://muse.ai",
             
             // Homepage
-            key("HomepageSettings", "openingScreen"): HomepageOpeningScreen.homepage.rawValue,
+            key("HomepageSettings", "openingScreen"): HomepageOpeningScreen.lastTab.rawValue,
             key("HomepageSettings", "showsFavorites"): true,
             key("HomepageSettings", "showsFavoritesInPrivateBrowsing"): false,
             key("HomepageSettings", "favoriteRowCount"): 2,
