@@ -371,7 +371,12 @@ final class TabManager: NSObject {
         switch Prefs.HomepageSettings.openingScreen {
         case .lastTab:
             if !didRestoreTabs {
-                createTab(selecting: true, mode: .regular)
+                let tab = createTab(selecting: true, mode: .regular)
+                // Muse edition: a fresh first tab (no saved session) goes straight to the custom new-tab URL (muse.ai).
+                if Prefs.NewTabSettings.newTabDisplayOption == .customURL,
+                   URLUtils.normalizedNewTabURL(from: Prefs.NewTabSettings.customNewTabURL) != nil {
+                    browse(to: Prefs.NewTabSettings.customNewTabURL, in: tab)
+                }
             }
             
         case .homepage:
