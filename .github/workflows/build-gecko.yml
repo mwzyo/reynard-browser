@@ -27,7 +27,7 @@ permissions:
 jobs:
   gecko:
     name: Compile Gecko
-    runs-on: xmacos-26
+    runs-on: macos-26
     defaults:
       run:
         shell: bash
